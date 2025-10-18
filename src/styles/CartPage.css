@@ -1,0 +1,359 @@
+.cart-page {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 80px 100px;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: #333;
+  box-sizing: border-box;
+}
+
+/* Заголовок */
+.cart-page h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+}
+
+/* Контейнер */
+.cart-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ================= Список товаров ================= */
+.cart-items {
+  flex: 2;
+  overflow: visible;
+  padding-right: 0;
+}
+
+/* карточка товара */
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* картинка */
+.item-image {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* детали */
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0.3rem 0;
+}
+
+/* количество */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.quantity-control button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.quantity-control input {
+  width: 40px;
+  height: 26px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  text-decoration: underline;
+}
+
+/* ================= Оформление заказа ================= */
+.checkout-section {
+  flex: 1;
+  min-width: 360px;
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+}
+
+.order-summary,
+.customer-form {
+  background: #fff;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+}
+
+.order-summary h3,
+.customer-form h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.total-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #27ae60;
+  margin-top: 1rem;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ================= Адаптив ================= */
+
+/* Средние экраны */
+@media (max-width: 1200px) {
+  .cart-page {
+    padding: 60px 60px;
+  }
+
+  .checkout-section {
+    min-width: 320px;
+  }
+
+  .cart-item {
+    padding: 0.8rem;
+  }
+}
+
+/* Планшеты и мобильные */
+@media (max-width: 992px) {
+  .cart-container {
+    flex-direction: column; /* форма под товарами */
+    align-items: stretch; /* растягиваем весь контейнер */
+  }
+
+  .cart-items {
+    width: 100%;
+  }
+
+  .cart-items ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    width: 100%;
+  }
+
+  .cart-item {
+    width: 100%; /* карточка растянута по контейнеру */
+    margin: 0 0 1rem 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column; /* вертикальная компоновка */
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .item-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+
+  .item-image img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  .item-details {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* форма */
+  .checkout-section {
+    width: 100%;
+    min-width: unset;
+    position: relative;
+    top: auto;
+    margin-top: 2rem;
+  }
+}
+
+
+
+/* Малые телефоны (очень компактная версия) */
+@media (max-width: 600px) {
+  .cart-page {
+    padding: 20px 15px;
+  }
+
+  .cart-page h1 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Карточка стала горизонтальной */
+  .cart-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+  }
+
+  /* Уменьшаем картинку */
+  .item-image {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+  }
+
+  .item-image img {
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  /* Контент компактный */
+  .item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .item-details h3 {
+    font-size: 0.85rem;
+    margin: 0 0 0.3rem 0;
+    line-height: 1.2;
+  }
+
+  .price {
+    font-size: 0.85rem;
+    margin: 0.3rem 0;
+  }
+
+  .available {
+    font-size: 0.75rem;
+    color: #777;
+  }
+
+  .quantity-control {
+    gap: 0.2rem;
+    margin: 0.4rem 0;
+  }
+
+  .quantity-control button,
+  .quantity-control input {
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+  }
+
+  .remove-btn {
+    font-size: 0.75rem;
+  }
+
+  /* Секция оформления */
+  .order-summary,
+  .customer-form {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .order-summary h3,
+  .customer-form h3 {
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .total-price {
+    font-size: 1rem;
+  }
+}
+

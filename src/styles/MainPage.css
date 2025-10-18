@@ -1,0 +1,173 @@
+/* Убираем горизонтальный скролл на всей странице */
+.page-wrapper {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Контейнер */
+.about-us {
+  margin-top: 120px;
+  padding: 50px 16px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: "Segoe UI", sans-serif;
+  color: #2c2c2c;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Анимация появления при скролле */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  will-change: opacity, transform;
+}
+
+.scroll-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Секции */
+.about-section {
+  margin-bottom: 60px;
+}
+
+.about-section h1 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+  border-left: 4px solid #4a90e2;
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+/* Видео */
+.about-video {
+  margin: 15px auto 35px;
+  max-width: 720px;
+  text-align: center;
+}
+
+.about-video video {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Блоки с текстом и изображением */
+.about-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.about-block.reverse {
+  flex-direction: row-reverse;
+}
+
+.about-block img {
+  flex: 1 1 320px;
+  max-width: 400px;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.about-text {
+  flex: 1 1 320px;
+}
+
+.about-text p {
+  font-size: 14px;
+  text-align: justify;
+  margin-bottom: 12px;
+}
+
+/* Контакты */
+.contacts-section {
+  background: #f9fafc;
+  border-top: 2px solid #e0e0e0;
+  padding: 35px 16px;
+  border-radius: 10px;
+}
+
+.contacts-section h1 {
+  font-size: 22px;
+  color: #1a1a1a;
+}
+
+.contacts {
+  margin-top: 15px;
+}
+
+.contacts p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1024px) {
+  .about-section h1 {
+    font-size: 22px;
+  }
+
+  .about-block {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-block.reverse {
+    flex-direction: column;
+  }
+
+  .about-block img {
+    max-width: 100%;
+  }
+
+  .about-text p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us {
+    margin-top: 100px;
+    padding: 20px 12px;
+  }
+
+  .about-section h1 {
+    font-size: 20px;
+  }
+
+  .about-video {
+    margin: 10px auto 25px;
+  }
+
+  .contacts-section {
+    padding: 25px 12px;
+  }
+
+  .contacts-section h1 {
+    font-size: 18px;
+  }
+
+  .contacts p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-text p {
+    font-size: 12px;
+  }
+
+  .about-video video {
+    border-radius: 6px;
+  }
+}

@@ -1,0 +1,61 @@
+.layout-wrapper {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;           /* оставляем вертикальный скролл */
+  background-color: white;
+  transition: transform 0.3s ease;
+
+  /* скрываем скроллбар */
+  scrollbar-width: none;      /* Firefox */
+}
+
+.layout-wrapper::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
+
+/* Контейнер для декора */
+.decor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Декоративные изображения */
+.decor-image {
+  position: absolute;
+  height: 700px;
+  width: auto;
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+/* Стороны */
+.decor-image.left {
+  left: 0;
+}
+
+.decor-image.right {
+  right: 0;
+}
+
+/* Основной контент */
+.main-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px 40px;
+  max-width: 2000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+/* Мобильная версия — убираем декор */
+@media (max-width: 1300px) {
+  .decor-container {
+    display: none;
+  }
+}

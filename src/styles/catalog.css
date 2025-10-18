@@ -1,0 +1,119 @@
+.catalog {
+  padding: 20px;
+  padding-top: 150px;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-family: "Segoe UI", sans-serif;
+
+  /* Отступы от бокового декора */
+  padding-left: max(6vw, 100px);
+  padding-right: max(6vw, 100px);
+}
+
+.category-section {
+  margin-bottom: 60px;
+}
+
+.category-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #333;
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 10px;
+  text-align: left;
+}
+
+/* ===== Сетка карточек ===== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+/* ===================== */
+/* Адаптив: крупные экраны */
+/* ===================== */
+@media (min-width: 1400px) {
+  .products-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ===================== */
+/* Адаптив: 1200px */
+/* ===================== */
+@media (max-width: 1300px) {
+  .catalog {
+    padding-top: 130px;
+    padding-left: max(5vw, 80px);
+    padding-right: max(5vw, 80px);
+  }
+
+  .category-title {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ===================== */
+/* Адаптив: планшеты */
+/* ===================== */
+@media (max-width: 992px) {
+  .catalog {
+    padding-top: 120px;
+    padding-left: max(4vw, 60px);
+    padding-right: max(4vw, 60px);
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+/* ===================== */
+/* Адаптив: мобильные */
+/* ===================== */
+@media (max-width: 768px) {
+  .catalog {
+    padding-top: 110px;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .category-title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ===================== */
+/* Адаптив: маленькие экраны */
+/* ===================== */
+@media (max-width: 480px) {
+  .catalog {
+    padding-top: 100px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .category-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
