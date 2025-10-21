@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import ProductCard from './blocks/ProductCard';
 import '../styles/catalog.css';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+
 const CatalogPage = () => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -12,8 +14,8 @@ const CatalogPage = () => {
     const fetchData = async () => {
       try {
         const [productsResponse, categoriesResponse] = await Promise.all([
-          fetch('/api/products/'),
-          fetch('/api/categories/')
+          fetch(`${BASE_URL}/products/`),
+          fetch(`${BASE_URL}/categories/`)
         ]);
 
         if (!productsResponse.ok || !categoriesResponse.ok) {
@@ -51,16 +53,16 @@ const CatalogPage = () => {
 
   return (
     <div className="catalog">
-    {sortedCategories.map((category) => (
+      {sortedCategories.map((category) => (
         <div key={category.id} className="category-section">
-        <h3 className="category-title">{category.tittle}</h3>
-        <div className="products-grid">
+          <h3 className="category-title">{category.tittle}</h3>
+          <div className="products-grid">
             {productsByCategory[category.id].map((product) => (
-            <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} />
             ))}
+          </div>
         </div>
-        </div>
-    ))}
+      ))}
     </div>
   );
 };

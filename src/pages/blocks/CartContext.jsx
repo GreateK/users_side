@@ -1,11 +1,27 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 const CartContext = createContext();
+
+const STORAGE_KEY = import.meta.env.VITE_CART_STORAGE_KEY || "cart_data";
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
-  // Добавление товара
+  useEffect(() => {
+    const storedCart = localStorage.getItem(STORAGE_KEY);
+    if (storedCart) {
+      try {
+        setCart(JSON.parse(storedCart));
+      } catch (error) {
+        console.error("Ошибка чтения корзины из localStorage:", error);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  }, [cart]);
+
   const addToCart = (product) => {
     setCart((prevCart) => {
       const existing = prevCart.find((item) => item.id === product.id);
@@ -20,33 +36,37 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  // Удаление товара
   const removeFromCart = (id) => {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
-  // Изменение количества
   const updateQuantity = (id, quantity) => {
     setCart((prevCart) =>
       prevCart.map((item) =>
-        item.id === id ? { ...item, quantity: Number(quantity) } : item
+        item.id === id
+          ? { ...item, quantity: Math.max(1, Number(quantity)) }
+          : item
       )
     );
   };
 
-  // Очистка корзины
   const clearCart = () => setCart([]);
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart }}
+      value={{
+        cart,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        clearCart,
+      }}
     >
       {children}
     </CartContext.Provider>
   );
 };
 
-// Хук для удобного использования
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {

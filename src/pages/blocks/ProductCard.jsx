@@ -5,16 +5,14 @@ import { useState } from 'react';
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 import '../../styles/ProductCard.css';
 
-const BASE_URL = "/api"; 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
-
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const [productName = '', productVolume = ''] = product?.name?.split(',') || [];
-
 
   const resolveImageUrl = (rawUrl) => {
     if (!rawUrl) return '/no-image.png';
@@ -47,12 +45,11 @@ const ProductCard = ({ product }) => {
       image: firstImageUrl,
       available: product.available,
       amount: product.amount,
-      catigory: product.catigory,
+      category: product.category,
       description: product.description,
     });
   };
 
-  // --- исправленная генерация массива изображений ---
   const images =
     product?.images?.length > 0
       ? product.images.map((img) => resolveImageUrl(img.image_url))

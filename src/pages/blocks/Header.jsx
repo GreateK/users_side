@@ -16,6 +16,8 @@ const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL;
+
   useEffect(() => {
     const path = location.pathname;
     const hash = location.hash;
@@ -82,7 +84,9 @@ const Header = () => {
     {
       key: 'feedback',
       label: (
-        <a href="https://example.com/feedback" target="_blank" rel="noopener noreferrer">
+        <a
+          href={`mailto:${SUPPORT_EMAIL}?subject=Обращение%20в%20поддержку&body=Здравствуйте,%20опишите%20вашу%20проблему%20здесь...`}
+        >
           Поддержка
         </a>
       ),
@@ -96,13 +100,11 @@ const Header = () => {
 
   return (
     <header className="page-header">
-      {/* Верхняя часть — логотип и кнопки */}
       <div className="page-header__top">
         <a href="/" className="page-header__logo">
           <img src="/logo.png" className="page-header__logo--icon" alt="logo" />
         </a>
 
-        {/* Мобильная кнопка меню */}
         <Button
           type="text"
           icon={<MenuOutlined />}
@@ -111,7 +113,6 @@ const Header = () => {
         />
       </div>
 
-      {/* Нижняя часть — меню для десктопа */}
       <div className="page-header__bottom">
         <Menu
           className="page-header__menu"
@@ -122,7 +123,6 @@ const Header = () => {
         />
       </div>
 
-      {/* Выезжающее меню для мобильных устройств */}
       <Drawer
         title="Меню"
         placement="right"

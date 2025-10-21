@@ -5,7 +5,7 @@ import '../styles/ProductDetail.css';
 import SideDecorLayout from "./blocks/SideDecorLayout";
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 
-const BASE_URL = "/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
 const ProductDetail = () => {
   const { state } = useLocation();

@@ -6,6 +6,10 @@ import 'antd/dist/reset.css';
 import 'react-toastify/dist/ReactToastify.css';
 import '../styles/CartPage.css';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const PAYKEEPER_URL = import.meta.env.VITE_PAYKEEPER_URL || 'https://demo.paykeeper.ru/create/';
+const PAYKEEPER_POLL_INTERVAL = import.meta.env.VITE_PAYKEEPER_POLL_INTERVAL || 3000;
+
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
@@ -114,7 +118,7 @@ export const CartPage = () => {
     }
 
     try {
-      // 1) Обновляем остатки товаров
+      // 1️ Обновляем остатки товаров
       await Promise.all(
         cartItems.map(async (item) => {
           const updatedProduct = {
@@ -124,11 +128,11 @@ export const CartPage = () => {
             amount: item.amount - item.quantity,
             description: item.description || '',
           };
-          await axios.patch(`/api/products/${item.id}`, updatedProduct);
+          await axios.patch(`${BASE_URL}/products/${item.id}`, updatedProduct);
         })
       );
 
-      // 2) Создаём заказ
+      // 2️ Создаём заказ
       const orderData = {
         user_id: null,
         items: cartItems.map((item) => ({
@@ -137,12 +141,12 @@ export const CartPage = () => {
         })),
       };
 
-      const orderResponse = await axios.post("/api/orders/", orderData);
+      const orderResponse = await axios.post(`${BASE_URL}/orders/`, orderData);
       const orderId = orderResponse?.data?.id;
 
       if (!orderId) throw new Error('Не удалось получить ID заказа');
 
-      // 3) Формируем cart для чека
+      // 3️ Формируем cart для PayKeeper
       const cart = cartItems.map((item) => {
         const priceNum = Number(item.price) || 0;
         const quantityNum = Number(item.quantity) || 0;
@@ -156,9 +160,10 @@ export const CartPage = () => {
           payment_type: 'full_payment',
         };
       });
+
       const sumToPay = Number(cart.reduce((s, p) => s + p.sum, 0).toFixed(2));
 
-      // 4) Формируем форму PayKeeper
+      // 4️ Создаём форму для PayKeeper
       const paymentData = {
         sum: sumToPay,
         orderid: orderId,
@@ -171,7 +176,7 @@ export const CartPage = () => {
 
       const form = document.createElement('form');
       form.method = 'POST';
-      form.action = 'https://kemsu.server.paykeeper.ru/create';
+      form.action = PAYKEEPER_URL;
       form.target = '_blank';
 
       Object.entries(paymentData).forEach(([key, value]) => {
@@ -187,10 +192,10 @@ export const CartPage = () => {
 
       setWaitingPayment(true);
 
-      // 5) Polling статуса заказа
+      // 5️ Проверяем оплату
       const checkPayment = setInterval(async () => {
         try {
-          const res = await axios.get(`/api/orders/${orderId}`);
+          const res = await axios.get(`${BASE_URL}/orders/${orderId}`);
           if (res.data.status === 'paid') {
             clearInterval(checkPayment);
             window.location.href = `/payment/success?order_id=${orderId}`;
@@ -198,8 +203,7 @@ export const CartPage = () => {
         } catch (err) {
           console.error('Ошибка проверки статуса заказа', err);
         }
-      }, 3000);
-
+      }, PAYKEEPER_POLL_INTERVAL);
     } catch (error) {
       console.error('Ошибка при оформлении заказа:', error);
       toast.error('Ошибка при оформлении заказа. Попробуйте позже.');
