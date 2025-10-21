@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 import '../../styles/ProductCard.css';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();

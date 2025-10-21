@@ -25,6 +25,8 @@ function AboutUs() {
     return () => observer.disconnect();
   }, []);
 
+  console.log(import.meta.env.VITE_API_BASE_URL);
+
   return (
     <div className="page-wrapper">
       <SideDecorLayout>

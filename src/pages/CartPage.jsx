@@ -6,7 +6,7 @@ import 'antd/dist/reset.css';
 import 'react-toastify/dist/ReactToastify.css';
 import '../styles/CartPage.css';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 const PAYKEEPER_URL = import.meta.env.VITE_PAYKEEPER_URL || 'https://demo.paykeeper.ru/create/';
 const PAYKEEPER_POLL_INTERVAL = import.meta.env.VITE_PAYKEEPER_POLL_INTERVAL || 3000;
 
